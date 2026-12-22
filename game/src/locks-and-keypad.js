@@ -1,9 +1,10 @@
 // locks-and-keypad.js
-// The zoom panels for lock 2 and lock 3: the safe keypad panel and the
+// The zoom panels for lock 2 and lock 5: the safe keypad panel and the
 // exit door symbol dial panel, plus the drawer note close-up. Panels are
 // big and centred so a screenshot of one reads at a glance: the keypad
 // shows the four digit slots and the clue order, the dial panel shows the
-// three symbol dials and the iron key button.
+// three symbol dials and the iron key button. The shared panel shell and
+// button painter are exported for the bookshelf, clock and journal panels.
 
 import { roundRect, drawSymbol } from './room-rendering.js';
 
@@ -40,7 +41,7 @@ export function noteButtons() {
   return [{ id: 'panel-close', label: 'X', x: 886, y: 182, w: 48, h: 48 }];
 }
 
-function panelShell(ctx, panel, title, subtitle) {
+export function panelShell(ctx, panel, title, subtitle) {
   ctx.fillStyle = 'rgba(6,24,28,0.55)';
   ctx.fillRect(0, 66, 1280, 610);
   roundRect(ctx, panel.x, panel.y, panel.w, panel.h, 18);
@@ -59,7 +60,7 @@ function panelShell(ctx, panel, title, subtitle) {
   ctx.fillText(subtitle, panel.x + panel.w / 2, panel.y + 78);
 }
 
-function drawButton(ctx, button, fill, textColor, fontSize = 26) {
+export function drawPanelButton(ctx, button, fill, textColor, fontSize = 26) {
   roundRect(ctx, button.x, button.y, button.w, button.h, 10);
   ctx.fillStyle = fill;
   ctx.fill();
@@ -74,7 +75,7 @@ function drawButton(ctx, button, fill, textColor, fontSize = 26) {
 }
 
 export function drawSafeKeypadPanel(ctx, state) {
-  panelShell(ctx, KEYPAD_PANEL, 'SAFE KEYPAD', 'Lock 2 of 3. Four digits, count the painting.');
+  panelShell(ctx, KEYPAD_PANEL, 'SAFE KEYPAD', 'Lock 2 of 5. Four digits, count the painting.');
   // clue order icons: waves, moons, stars, lantern
   const clue = [['wave', 'WAVES'], ['moon', 'MOONS'], ['star', 'STARS'], ['lantern', 'LANTERN']];
   clue.forEach(([symbol, word], i) => {
@@ -105,15 +106,15 @@ export function drawSafeKeypadPanel(ctx, state) {
     ctx.fillText(state.keypadEntry[i] ?? '_', x + 31, 337);
   }
   for (const button of keypadButtons()) {
-    if (button.id === 'panel-close') drawButton(ctx, button, '#a63d2f', CREAM, 24);
-    else if (button.label === 'ENTER') drawButton(ctx, button, '#256b52', CREAM, 22);
-    else if (button.label === 'CLEAR') drawButton(ctx, button, '#7a4a2b', CREAM, 20);
-    else drawButton(ctx, button, CREAM, INK, 28);
+    if (button.id === 'panel-close') drawPanelButton(ctx, button, '#a63d2f', CREAM, 24);
+    else if (button.label === 'ENTER') drawPanelButton(ctx, button, '#256b52', CREAM, 22);
+    else if (button.label === 'CLEAR') drawPanelButton(ctx, button, '#7a4a2b', CREAM, 20);
+    else drawPanelButton(ctx, button, CREAM, INK, 28);
   }
 }
 
 export function drawDoorDialPanel(ctx, state) {
-  panelShell(ctx, DIAL_PANEL, 'EXIT DOOR DIALS', 'Lock 3 of 3. Click a dial to turn it.');
+  panelShell(ctx, DIAL_PANEL, 'EXIT DOOR DIALS', 'Lock 5 of 5. Click a dial to turn it.');
   const names = { sun: 'SUN', moon: 'MOON', star: 'STAR', wave: 'WAVE', key: 'KEY', lantern: 'LANTERN' };
   dialButtons().forEach((button) => {
     if (button.id.startsWith('dial-')) {
@@ -135,16 +136,16 @@ export function drawDoorDialPanel(ctx, state) {
       ctx.fillText('click to turn', button.x + button.w / 2, button.y + 140);
     } else if (button.id === 'turn-key') {
       const ready = state.inventory.includes('ironKey');
-      drawButton(ctx, button, ready ? '#f2703a' : '#5a6a6e', CREAM, 24);
+      drawPanelButton(ctx, button, ready ? '#f2703a' : '#5a6a6e', CREAM, 24);
     } else {
-      drawButton(ctx, button, '#a63d2f', CREAM, 24);
+      drawPanelButton(ctx, button, '#a63d2f', CREAM, 24);
     }
   });
   if (!state.inventory.includes('ironKey')) {
     ctx.fillStyle = '#ffb3a0';
     ctx.font = 'bold 19px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('You still need the iron key from the safe.', 895, 574);
+    ctx.fillText('You still need the iron key from the clock niche.', 895, 574);
   }
 }
 
@@ -175,5 +176,5 @@ export function drawDrawerNotePanel(ctx) {
   });
   ctx.font = 'italic 21px Georgia, serif';
   ctx.fillText('In that order. Four digits. Good luck.', 640, 492);
-  for (const button of noteButtons()) drawButton(ctx, button, '#a63d2f', CREAM, 24);
+  for (const button of noteButtons()) drawPanelButton(ctx, button, '#a63d2f', CREAM, 24);
 }

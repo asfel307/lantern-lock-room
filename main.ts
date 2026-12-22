@@ -1,7 +1,9 @@
 // Lantern Lock Room, an entry for make.fun's best escape room game bounty.
-// The game is the static game/ folder beside this file: one room, three
-// chained locks (desk drawer, safe keypad, exit door symbol dials), a clue
-// hidden in plain sight in the harbour painting, and an inventory bar.
+// The game is the static game/ folder beside this file: one keeper's
+// room, five chained locks (desk drawer, safe keypad, coloured signal
+// books, constellation clock, exit door symbol dials), clues hidden in
+// plain sight in the harbour painting and the keeper journal, three
+// difficulties, a scored medal ending, and an inventory bar.
 // This program hands the entry in: it copies game/ and screenshots/ to the
 // output directory and writes dossier.json with the vendored make.fun
 // library, byte for byte as the kit requires.

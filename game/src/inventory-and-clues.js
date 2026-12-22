@@ -1,5 +1,5 @@
 // inventory-and-clues.js
-// The inventory bar that is always visible under the room: five slots,
+// The inventory bar that is always visible under the room: six slots,
 // each found item drawn as a big icon with its name under it, empty slots
 // labelled so the judge can see what the player carries and what is still
 // missing. Clicking a slot selects the item and shows its clue text.
@@ -11,18 +11,20 @@ const INK = '#12262b';
 const CREAM = '#fff3d6';
 const AMBER = '#ffb347';
 
-export const INVENTORY_SLOTS = 5;
-export const SLOT_W = 176;
+export const INVENTORY_SLOTS = 6;
+export const SLOT_W = 164;
 export const SLOT_X0 = 196;
 
 export function inventorySlotRect(index) {
-  return { x: SLOT_X0 + index * (SLOT_W + 14), y: INVENTORY_Y + 8, w: SLOT_W, h: 92 };
+  return { x: SLOT_X0 + index * (SLOT_W + 12), y: INVENTORY_Y + 8, w: SLOT_W, h: 92 };
 }
 
 const ITEM_ICONS = {
   brassKey: ['key', AMBER],
   clueNote: ['star', CREAM],
   lantern: ['lantern', AMBER],
+  silverKey: ['key', '#cfd8d3'],
+  clockGear: ['gear', AMBER],
   ironKey: ['key', '#d9e6e2'],
 };
 
@@ -65,7 +67,7 @@ export function drawInventoryBar(ctx, state) {
         drawSymbol(ctx, icon, slot.x + slot.w / 2, slot.y + 30, 52, color);
       }
       ctx.fillStyle = CREAM;
-      ctx.font = 'bold 20px Georgia, serif';
+      ctx.font = 'bold 19px Georgia, serif';
       ctx.fillText(ITEMS[itemId].name.toUpperCase(), slot.x + slot.w / 2, slot.y + 72);
     } else {
       ctx.fillStyle = 'rgba(191,232,226,0.5)';
